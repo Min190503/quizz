@@ -1,0 +1,100 @@
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(244, 114, 182, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.upload-container:hover::before {
+    opacity: 1;
+}
+
+.upload-container.dragging {
+    border: 3px dashed var(--primary-color);
+    transform: scale(1.02);
+}
+
+.upload-container.dragging::before {
+    opacity: 1;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.upload-container h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.upload-container p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.upload-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(244, 114, 182, 0.1));
+    padding: 0.75rem 1.25rem;
+    border-radius: 30px;
+    max-width: 90%;
+}
+
+.upload-hint b {
+    color: var(--primary-color);
+}
+
+.upload-hint mark {
+    background: linear-gradient(135deg, #fef08a, #fde047);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .upload-container {
+        min-height: 280px;
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+    }
+
+    .upload-container h2 {
+        font-size: 1.25rem;
+    }
+
+    .upload-container p {
+        font-size: 0.9rem;
+    }
+
+    .upload-hint {
+        font-size: 0.75rem;
+        padding: 0.6rem 1rem;
+    }
+}
